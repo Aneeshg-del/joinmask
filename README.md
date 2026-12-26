@@ -6,7 +6,9 @@ Teams constantly need to share related CSV exports—customers, orders, support 
 
 > **Status:** `v0.1.0` Release Candidate — prepared locally for independent review. Not yet published or deployed.
 
-![JoinMask 5-second synthetic hero demo](./docs/assets/hero-demo.svg)
+![JoinMask 7-second working-app walkthrough using synthetic data](./docs/assets/hero-demo.gif)
+
+![JoinMask architecture summary diagram (vector SVG)](./docs/assets/hero-demo.svg)
 
 ## Features
 
@@ -88,7 +90,7 @@ Measured on **Apple Silicon M2 MacBook Air, 8 GB RAM**, `macOS 27.3`, **Google C
 
 ## Privacy Architecture & Threat Model
 
-- **Zero uploads:** Enforced by CSP (`connect-src 'none'`; worker bundled via Vite `?worker&inline`). `public/_headers` ships automatically to `dist/_headers` for static hosts (Cloudflare Pages / Netlify); an Nginx snippet is in [`hosting/nginx-headers.conf`](./hosting/nginx-headers.conf).
+- **Zero uploads:** Enforced by CSP (`connect-src 'none'`; worker bundled via Vite `?worker&inline`). `public/_headers` ships automatically to `dist/_headers` for static hosts (Cloudflare Pages / Netlify); see [`docs/DEPLOY_CLOUDFLARE.md`](./docs/DEPLOY_CLOUDFLARE.md) for deployment & header verification checks and [`hosting/nginx-headers.conf`](./hosting/nginx-headers.conf) for Nginx.
 - **Cryptographic design:** Fresh non-extractable Web Crypto `HMAC-SHA256` key per run; unambiguous length-prefixed framing `"JOINMASK-V1" || uint32be(domainLen) || domain || uint32be(valueLen) || value || uint32be(counter)`; explicit bidirectional collision detection and rehashing.
 - **Ephemeral state:** No `localStorage`, `sessionStorage`, `IndexedDB`, cookies, or persistent mapping vaults. Forward/reverse maps are cleared immediately after verification.
 - **Stale & fail-closed guards:** Monotonic `runId`, `sessionId`, import generation, and preview generation prevent stale async tasks from overwriting current state. Preflight file checks reject oversized/unsupported files before calling `arrayBuffer()`.
