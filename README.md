@@ -4,7 +4,9 @@
 
 Teams constantly need to share related CSV exports—customers, orders, support tickets—for debugging, analytics, or vendor reviews without exposing raw identifiers and sensitive columns. Naive per-file find-and-replace breaks foreign keys, silently merges collisions, or leaves residual identifiers in free text. **JoinMask** is a zero-upload, browser-based relational CSV masking studio that runs entirely inside a local Web Worker using ephemeral Web Crypto `HMAC-SHA256` keys.
 
-> **Status:** `v0.1.0` Release Candidate — prepared locally for independent review. Not yet published or deployed.
+> **Status:** [`v0.1.0` — first public release](https://github.com/Aneeshg-del/joinmask/releases/tag/v0.1.0).
+>
+> **[Open JoinMask — free, no signup](https://joinmask.pages.dev/)**
 
 ![JoinMask 7-second working-app walkthrough using synthetic data](./docs/assets/hero-demo.gif)
 
@@ -48,6 +50,8 @@ Teams constantly need to share related CSV exports—customers, orders, support 
 Requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0` (matching Vitest `5.1.2`).
 
 ```bash
+git clone https://github.com/Aneeshg-del/joinmask.git
+cd joinmask
 npm ci
 npm run generate:fixtures   # Optional: generates 50,000-row synthetic fixture in fixtures/
 npm run typecheck           # TypeScript strict check
@@ -84,9 +88,9 @@ Measured on **Apple Silicon M2 MacBook Air, 8 GB RAM**, `macOS 27.3`, **Google C
 | Independent Verify / Residual (AC) | `222.7 / 81.8 ms` | `186.1 / 82.0 ms` | `182.4 / 82.0 ms` | — |
 | Chrome process-tree RSS (`ps`) | `1,113.88 MiB` | `1,077.83 MiB` | `1,087.31 MiB` | **Baseline `842.39` → Peak `1,113.88 MiB` (`+271.48 MiB` delta)** |
 
-- **Bundle size (`0` runtime deps):** `136.88 kB` uncompressed / `41.41 kB` gzipped (`dist/index.html` `0.73 kB`, CSS `14.32 kB`, JS incl. inline worker `121.83 kB`).
+- **Phase 3 benchmark bundle size (`0` runtime deps):** `136.88 kB` uncompressed / `41.41 kB` gzipped (`dist/index.html` `0.73 kB`, CSS `14.32 kB`, JS incl. inline worker `121.83 kB`).
 - **Memory API note:** Chromium does not expose `performance.memory` inside Dedicated Web Workers; RSS delta above measures the entire Chrome multi-process tree (`ps -axo pid,ppid,rss`), not an isolated worker JS heap.
-- **Browser verification status:** **Google Chrome / Chromium** is verified offline. **Safari `27.3`** manual smoke testing is pending (`safaridriver` requires enabling Developer → *Allow remote automation*). **Firefox** has not yet been tested.
+- **Browser verification status:** **Google Chrome / Chromium** is verified offline. **Safari `27.3`** manual smoke test confirmed by the maintainer; hosted offline-after-load workflow also confirmed by the maintainer. **Firefox** has not yet been tested. Automated cross-browser coverage is not yet available.
 
 ## Privacy Architecture & Threat Model
 
@@ -108,7 +112,7 @@ Measured on **Apple Silicon M2 MacBook Air, 8 GB RAM**, `macOS 27.3`, **Google C
 
 - Contributions: see [`CONTRIBUTING.md`](./CONTRIBUTING.md) (synthetic data only, zero runtime deps).
 - Security reports: please report privately per [`SECURITY.md`](./SECURITY.md).
-- License: [MIT](./LICENSE) (for maintainer review).
+- License: [MIT](./LICENSE).
 
 ## Roadmap (Post v0.1.0)
 
