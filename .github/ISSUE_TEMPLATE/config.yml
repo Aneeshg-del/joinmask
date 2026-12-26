@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Report Privately)
+    url: https://github.com/Aneeshg-del/joinmask/security/advisories/new
+    about: Please do not open public issues for security or privacy vulnerabilities. See SECURITY.md.

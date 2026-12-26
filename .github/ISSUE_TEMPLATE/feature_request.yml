@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a focused improvement aligned with JoinMask's zero-upload design
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What workflow or limitation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: Keep in mind JoinMask targets zero runtime dependencies and local-first browser processing.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Privacy, memory, or security trade-offs
+    validations:
+      required: false

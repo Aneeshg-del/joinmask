@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a correctness, privacy-boundary, or UI issue using synthetic data only
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real customer, employee, or production data.** Use minimal synthetic CSV snippets only.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Steps and synthetic CSV rows to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, browser + version, RAM (e.g. macOS 27.3, Chrome 159, 8 GB).
+    validations:
+      required: true

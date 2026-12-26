@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290" role="img" aria-label="JoinMask 5-second synthetic demo: related CSVs masked locally in browser while keeping PK/FK joins intact">
+  <style>
+    .bg { fill: #101D25; }
+    .card { fill: #172831; stroke: #28424F; stroke-width: 1.5; }
+    .pill { fill: rgba(139,232,193,0.12); stroke: rgba(139,232,193,0.45); stroke-width: 1; }
+    .title { font: 700 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; fill: #E6EEF0; }
+    .hdr { font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #738B96; letter-spacing: 0.04em; }
+    .mono { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #E6EEF0; }
+    .mint { fill: #8BE8C1; font-weight: 700; }
+    .warn { fill: #FBBF24; }
+    .drop { fill: #738B96; text-decoration: line-through; }
+    .muted { font: 500 11px ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; fill: #96ACB5; }
+    .flow { stroke: #8BE8C1; stroke-width: 2; fill: none; stroke-dasharray: 6 5; animation: dash 1.2s linear infinite; }
+    .pulse { animation: glow 5s ease-in-out infinite; }
+    .phase { animation: reveal 5s ease-in-out infinite; }
+    @keyframes dash { to { stroke-dashoffset: -22; } }
+    @keyframes glow {
+      0%, 100% { stroke: #28424F; }
+      35%, 70% { stroke: #8BE8C1; }
+    }
+    @keyframes reveal {
+      0%, 18% { opacity: 0.35; }
+      40%, 88% { opacity: 1; }
+      100% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .pulse, .phase { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+
+  <rect width="920" height="290" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="288.5" rx="13.25" fill="none" stroke="#1F3440" stroke-width="1.5"/>
+
+  <!-- Topbar label -->
+  <text x="24" y="30" class="title">JoinMask · Local Web Worker (Synthetic Data)</text>
+  <rect x="706" y="14" width="190" height="24" rx="12" class="pill"/>
+  <text x="801" y="30" text-anchor="middle" class="mono mint" style="font-size:10.5px;">connect-src 'none' · 0 uploads</text>
+
+  <!-- Left: Source CSVs -->
+  <rect x="24" y="54" width="290" height="62" rx="8" class="card"/>
+  <text x="38" y="75" class="hdr">CUSTOMERS.CSV</text>
+  <text x="38" y="99" class="mono">00042  ·  a@example.invalid  ·  +00-555-0042</text>
+
+  <rect x="24" y="128" width="290" height="62" rx="8" class="card"/>
+  <text x="38" y="149" class="hdr">ORDERS.CSV</text>
+  <text x="38" y="173" class="mono">ORD-9  ·  fk=00042  ·  -12.50  ·  =SUM(A1)</text>
+
+  <rect x="24" y="202" width="290" height="62" rx="8" class="card"/>
+  <text x="38" y="223" class="hdr">SUPPORT_TICKETS.CSV</text>
+  <text x="38" y="247" class="mono">TKT-7  ·  fk=00042  ·  fk=ORD-9</text>
+
+  <!-- Arrows -->
+  <path d="M 314 85 C 350 85, 355 159, 392 159" class="flow"/>
+  <path d="M 314 159 L 392 159" class="flow"/>
+  <path d="M 314 233 C 350 233, 355 159, 392 159" class="flow"/>
+
+  <!-- Center: Ephemeral Engine -->
+  <rect x="394" y="94" width="132" height="130" rx="10" class="card pulse"/>
+  <text x="460" y="124" text-anchor="middle" class="title" style="font-size:12px;">Web Crypto</text>
+  <text x="460" y="143" text-anchor="middle" class="mono mint">HMAC-SHA256</text>
+  <text x="460" y="164" text-anchor="middle" class="muted">128-bit · Injective</text>
+  <text x="460" y="182" text-anchor="middle" class="muted">Ephemeral key</text>
+  <text x="460" y="204" text-anchor="middle" class="mono" style="font-size:10px;fill:#6EE7B7;">Indep. Reparse ✓</text>
+
+  <!-- Arrows Out -->
+  <path d="M 526 159 C 562 159, 567 85, 604 85" class="flow"/>
+  <path d="M 526 159 L 604 159" class="flow"/>
+  <path d="M 526 159 C 562 159, 567 233, 604 233" class="flow"/>
+
+  <!-- Right: Masked CSVs -->
+  <g class="phase">
+    <rect x="606" y="54" width="290" height="62" rx="8" class="card" style="stroke:#2C5E50;"/>
+    <text x="620" y="75" class="hdr">MASKED_CUSTOMERS.CSV</text>
+    <text x="620" y="99" class="mono"><tspan class="mint">cust_8f3a…e12</tspan> · <tspan class="warn">[REDACTED]</tspan> · <tspan class="drop">dropped</tspan></text>
+
+    <rect x="606" y="128" width="290" height="62" rx="8" class="card" style="stroke:#2C5E50;"/>
+    <text x="620" y="149" class="hdr">MASKED_ORDERS.CSV</text>
+    <text x="620" y="173" class="mono">ord_4b1c… · <tspan class="mint">cust_8f3a…e12</tspan> · <tspan class="warn">'=SUM</tspan></text>
+
+    <rect x="606" y="202" width="290" height="62" rx="8" class="card" style="stroke:#2C5E50;"/>
+    <text x="620" y="223" class="hdr">MASKED_SUPPORT_TICKETS.CSV</text>
+    <text x="620" y="247" class="mono">tkt_9d2e… · <tspan class="mint">cust_8f3a…e12</tspan> · ord_4b1c…</text>
+  </g>
+</svg>

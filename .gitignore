@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Generated synthetic fixtures (regenerate via npm run generate:fixtures)
+fixtures/
+fixtures-large/
+
+# Transient local benchmarks, reports, logs, and browser profiles
+benchmark-*.json
+sample-report-*.json
+*.log
+.chrome-profile/
+tmp/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

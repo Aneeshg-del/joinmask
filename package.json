@@ -1,0 +1,40 @@
+{
+  "name": "joinmask",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-upload, browser-based relational CSV masking studio. Mask your data. Keep your joins.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aneeshg-del/joinmask.git"
+  },
+  "keywords": [
+    "csv",
+    "data-masking",
+    "pseudonymization",
+    "privacy",
+    "referential-integrity",
+    "local-first",
+    "web-crypto",
+    "web-worker"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "generate:fixtures": "node scripts/generate-fixtures.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4189 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:dist": "test -f dist/_headers && test -f dist/index.html"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^6.3.0",
+    "vitest": "^5.1.2"
+  }
+}
