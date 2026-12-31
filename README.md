@@ -10,6 +10,16 @@ Teams constantly need to share related CSV exports—customers, orders, support 
 
 ![JoinMask 7-second working-app walkthrough using synthetic data](./docs/assets/hero-demo.gif)
 
+[![Featured on ToolVane](https://vane.toolsaid.com/static/badge.svg)](https://vane.toolsaid.com/tool/joinmask/)
+
+## Try it with synthetic data
+
+1. [Open the live demo](https://joinmask.pages.dev/) and choose **Try Synthetic Sample (1-click demo)**.
+2. Inspect the customer, order and support-ticket relationships; review masking rules for linked identifiers and sensitive columns.
+3. Run verification, review and acknowledge the applicable findings, then export the masked CSVs and generic-label report when the export gates pass.
+
+Your CSVs are processed locally in the browser. Pseudonymization is not guaranteed anonymization: review the results before sharing any data.
+
 ![JoinMask architecture summary diagram (vector SVG)](./docs/assets/hero-demo.svg)
 
 ## Features
